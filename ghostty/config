@@ -1,0 +1,18 @@
+adjust-underline-position = 1
+adjust-underline-thickness = 2
+font-family = CommitMono
+adjust-cursor-thickness = 3
+theme = "Catppuccin Mocha"
+cursor-style = bar
+mouse-hide-while-typing = true
+window-padding-x = 20
+window-padding-y = 10
+window-padding-balance = true
+clipboard-trim-trailing-spaces = true
+clipboard-paste-protection = true
+auto-update = off
+
+# Used in vim
+keybind = super+shift+j=unbind
+keybind = super+right=unbind
+keybind = super+left=unbind

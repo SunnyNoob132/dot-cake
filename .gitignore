@@ -1,0 +1,70 @@
+# Dumb macOS
+.DS_Store
+
+# zsh
+**/.zsh_secrets
+**/.zsh_plugins.zsh
+**/.zsh_history
+**/.zcompdump*
+**/*-priv.zsh
+**/nvim.log
+
+# Neovim
+**/priv.lua
+
+# Environment
+.env
+.env.*
+*.env
+
+# Editor swap & backup files
+*~
+*.sw[a-z]
+.*.sw[a-z]
+*.un~
+.*.un~
+*.bak
+*.tmp
+*.orig
+*.pysave
+
+# Compiled Lua sources
+luac.out
+
+# luarocks build files
+*.src.rock
+*.zip
+*.tar.gz
+
+# Object files
+*.o
+*.os
+*.ko
+*.obj
+*.elf
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Libraries
+*.lib
+*.a
+*.la
+*.lo
+*.def
+*.exp
+
+# Shared objects (inc. Windows DLLs)
+*.dll
+*.so
+*.so.*
+*.dylib
+
+# Executables
+*.exe
+*.out
+*.app
+*.i*86
+*.x86_64
+*.hex

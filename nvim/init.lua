@@ -1,0 +1,6 @@
+require("config.options")
+require("config.filetypes")
+require("config.binds")
+require("config.commands")
+pcall(require, "config.priv")
+require("config.lazy")

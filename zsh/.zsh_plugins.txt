@@ -1,0 +1,4 @@
+zsh-users/zsh-autosuggestions
+Aloxaf/fzf-tab
+matheusml/zsh-ai
+zdharma-continuum/fast-syntax-highlighting kind:defer
