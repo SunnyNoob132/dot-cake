@@ -11,6 +11,7 @@ window-padding-balance = true
 clipboard-trim-trailing-spaces = true
 clipboard-paste-protection = true
 auto-update = off
+custom-shader = "~/dotfiles/ghostty/shaders/cursor.glsl"
 
 # Used in vim
 keybind = super+shift+j=unbind
