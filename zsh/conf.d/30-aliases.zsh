@@ -11,7 +11,7 @@ alias la="eza -a1 -F --color=auto --hyperlink --icons=auto"
 alias tree="eza --tree --color=auto --hyperlink --icons=auto"
 alias cat="bat -pp --theme='Catppuccin Mocha'"
 
-alias ssh="/opt/homebrew/bin/ssh"
+alias ssh='ghostty +ssh --ssh=/opt/homebrew/bin/ssh --'
 alias ssh-keygen="/opt/homebrew/bin/ssh-keygen"
 alias ssh-agent="/opt/homebrew/bin/ssh-agent"
 
