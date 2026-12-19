@@ -156,10 +156,20 @@ return {
         dependencies = { "nvim-tree/nvim-web-devicons", { "nvim-mini/mini.bufremove", version = false } },
         event = { "BufReadPost", "BufWritePost", "BufNewFile" },
 
-        config = function()
+        keys = {
+            { "<D-l>", "<cmd>BufferLineCycleNext<cr>", desc = "Next Buffer" },
+            { "<D-j>", "<cmd>BufferLineCyclePrev<cr>", desc = "Prev Buffer" },
+            { "<D-S-l>", "<cmd>BufferLineMoveNext<cr>", desc = "Move Buffer Right" },
+            { "<D-S-j>", "<cmd>BufferLineMovePrev<cr>", desc = "Move Buffer Left" },
+            { "<D-k>", "<cmd>lua require('mini.bufremove').delete(0, false)<cr>", desc = "Close Buffer" },
+            { "<leader>bp", "<cmd>BufferLinePick<cr>", desc = "Buffer Pick" },
+            { "<leader>bc", "<cmd>BufferLinePickClose<cr>", desc = "Buffer Pick Close" },
+        },
+
+        opts = function()
             local mocha = require("catppuccin.palettes").get_palette("mocha")
 
-            require("bufferline").setup({
+            return {
                 highlights = require("catppuccin.special.bufferline").get_theme({
                     custom = {
                         all = {
@@ -231,22 +241,7 @@ return {
                         require("mini.bufremove").delete(bufnr, false)
                     end,
                 },
-            })
-
-            vim.keymap.set("n", "<D-l>", "<cmd>BufferLineCycleNext<cr>", { desc = "Next Buffer" })
-            vim.keymap.set("n", "<D-j>", "<cmd>BufferLineCyclePrev<cr>", { desc = "Prev Buffer" })
-            vim.keymap.set("n", "<D-S-l>", "<cmd>BufferLineMoveNext<cr>", { desc = "Move Buffer Right" })
-            vim.keymap.set("n", "<D-S-j>", "<cmd>BufferLineMovePrev<cr>", { desc = "Move Buffer Left" })
-
-            vim.keymap.set(
-                "n",
-                "<D-k>",
-                "<cmd>lua require('mini.bufremove').delete(0, false)<cr>",
-                { desc = "Close Buffer" }
-            )
-
-            vim.keymap.set("n", "<leader>bp", "<cmd>BufferLinePick<cr>", { desc = "Buffer Pick" })
-            vim.keymap.set("n", "<leader>bc", "<cmd>BufferLinePickClose<cr>", { desc = "Buffer Pick Close" })
+            }
         end,
     },
     {
