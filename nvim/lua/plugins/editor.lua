@@ -171,6 +171,15 @@ return {
                 options = {
                     indicator = { style = "underline" },
                     diagnostics = "nvim_lsp",
+                    always_show_bufferline = false,
+
+                    custom_filter = function(buf_number)
+                        if vim.fn.bufname(buf_number) == "" and vim.bo[buf_number].buftype == "" then
+                            return false
+                        end
+
+                        return true
+                    end,
 
                     diagnostics_indicator = function(count, level, diagnostics_dict, context)
                         local icon = level:match("error") and " " or " "
