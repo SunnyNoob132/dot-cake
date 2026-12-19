@@ -16,18 +16,3 @@ vim.opt.spell = true
 vim.opt.termguicolors = true
 vim.opt.winborder = "rounded"
 vim.opt.fillchars:append({ eob = " " })
-
---[[ Custom status column in editors - broke a bunch of stuff unfortunately
-
-local blacklist = { "alpha", "neo-tree", "trouble", "qf", "lazy", "mason", "help", "noice", "toggleterm" }
-
-vim.api.nvim_create_autocmd("FileType", {
-    pattern = "*",
-
-    callback = function(args)
-        if not vim.tbl_contains(blacklist, args.match) then
-            vim.opt_local.statuscolumn = "%= %s%l  "
-        end
-    end,
-})
-]]
