@@ -3,6 +3,10 @@ return {
         "folke/noice.nvim",
         event = "VeryLazy",
 
+        dependencies = {
+            "MunifTanjim/nui.nvim",
+        },
+
         opts = {
             lsp = {
                 override = {
@@ -20,17 +24,6 @@ return {
                 long_message_to_split = true,
                 inc_rename = false,
                 lsp_doc_border = true,
-            },
-        },
-
-        dependencies = {
-            "MunifTanjim/nui.nvim",
-            {
-                "rcarriga/nvim-notify",
-
-                opts = {
-                    stages = "fade",
-                },
             },
         },
     },

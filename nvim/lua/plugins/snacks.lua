@@ -7,6 +7,7 @@ return {
     opts = {
         picker = { enabled = true },
         bufdelete = { enabled = true },
+        notifier = { enabled = true },
     },
 
     keys = {
