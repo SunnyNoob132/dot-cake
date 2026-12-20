@@ -6,6 +6,7 @@ return {
     ---@type snacks.Config
     opts = {
         picker = { enabled = true },
+        bufdelete = { enabled = true },
     },
 
     keys = {

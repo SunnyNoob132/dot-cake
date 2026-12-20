@@ -153,7 +153,7 @@ return {
     {
         "akinsho/bufferline.nvim",
         version = "*",
-        dependencies = { "nvim-tree/nvim-web-devicons", { "nvim-mini/mini.bufremove", version = false } },
+        dependencies = { "nvim-tree/nvim-web-devicons" },
         event = { "BufReadPost", "BufWritePost", "BufNewFile" },
 
         keys = {
@@ -161,9 +161,16 @@ return {
             { "<D-j>", "<cmd>BufferLineCyclePrev<cr>", desc = "Prev Buffer" },
             { "<D-S-l>", "<cmd>BufferLineMoveNext<cr>", desc = "Move Buffer Right" },
             { "<D-S-j>", "<cmd>BufferLineMovePrev<cr>", desc = "Move Buffer Left" },
-            { "<D-k>", "<cmd>lua require('mini.bufremove').delete(0, false)<cr>", desc = "Close Buffer" },
             { "<leader>bp", "<cmd>BufferLinePick<cr>", desc = "Buffer Pick" },
             { "<leader>bc", "<cmd>BufferLinePickClose<cr>", desc = "Buffer Pick Close" },
+
+            {
+                "<D-k>",
+                function()
+                    Snacks.bufdelete()
+                end,
+                desc = "Close Buffer",
+            },
         },
 
         opts = function()
@@ -238,7 +245,7 @@ return {
                     end,
 
                     close_command = function(bufnr)
-                        require("mini.bufremove").delete(bufnr, false)
+                        Snacks.bufdelete(bufnr)
                     end,
                 },
             }
