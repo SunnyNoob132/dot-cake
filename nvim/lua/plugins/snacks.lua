@@ -8,6 +8,72 @@ return {
         picker = { enabled = true },
         bufdelete = { enabled = true },
         notifier = { enabled = true },
+
+        dashboard = {
+            enabled = true,
+            width = 49,
+
+            preset = {
+                header = table.concat({
+                    "                                                     ",
+                    "  ███    ██ ███████  ██████  ██    ██ ██ ███    ███  ",
+                    "  ████   ██ ██      ██    ██ ██    ██ ██ ████  ████  ",
+                    "  ██ ██  ██ █████   ██    ██ ██    ██ ██ ██ ████ ██  ",
+                    "  ██  ██ ██ ██      ██    ██  ██  ██  ██ ██  ██  ██  ",
+                    "  ██   ████ ███████  ██████    ████   ██ ██      ██  ",
+                    "                                                     ",
+                    os.date(" %d-%m-%Y      %I:%M %p"),
+                }, "\n"),
+
+                keys = {
+                    { icon = "󰝒 ", key = "e", desc = "New file", action = ":ene | startinsert" },
+                    { icon = " ", key = "l", desc = "Last session", action = ":AutoSession restore" },
+                    { icon = " ", key = "r", desc = "Recent", action = ":lua Snacks.picker.recent()" },
+                    {
+                        icon = "󰥨 ",
+                        key = "f",
+                        desc = "Find file",
+                        action = ":cd $HOME/Workspace | lua Snacks.picker.files()",
+                    },
+                    { icon = " ", key = "w", desc = "Find word", action = ":lua Snacks.picker.grep()" },
+                    { icon = " ", key = "u", desc = "Update plugins", action = ":Lazy update" },
+                    { icon = " ", key = "s", desc = "Settings", action = ":e $MYVIMRC | :cd %:p:h | :Neotree show" },
+                    { icon = " ", key = "q", desc = "Quit", action = ":qa" },
+                },
+            },
+
+            sections = {
+                { section = "header" },
+                { section = "keys", gap = 1, padding = 2 },
+
+                function()
+                    local stats = require("lazy").stats()
+                    local v = vim.version()
+                    local ms = math.floor(stats.startuptime + 0.5)
+                    return {
+                        align = "center",
+                        padding = 1,
+                        text = {
+                            {
+                                "⚡ Neovim " .. v.major .. "." .. v.minor .. "." .. v.patch .. " loaded ",
+                                hl = "header",
+                            },
+                            { stats.loaded .. "/" .. stats.count, hl = "header" },
+                            { " plugins in ", hl = "header" },
+                            { ms .. "ms", hl = "header" },
+                        },
+                    }
+                end,
+
+                {
+                    text = {
+                        { '"Finally I don\'t have to use VSBloat" - Me', hl = "header" },
+                    },
+
+                    align = "center",
+                },
+            },
+        },
     },
 
     keys = {
