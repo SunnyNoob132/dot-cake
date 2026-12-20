@@ -25,17 +25,20 @@ return {
     },
     {
         "brianhuster/live-preview.nvim",
+        cmd = { "LivePreview" },
 
         dependencies = {
             "nvim-telescope/telescope.nvim",
+        },
+
+        keys = {
+            { "<leader>lp", "<cmd>LivePreview start<CR>", desc = "Start live preview" },
         },
 
         config = function()
             require("livepreview.config").set({
                 dynamic_root = true,
             })
-
-            vim.keymap.set("n", "<leader>lp", "<cmd>LivePreview start<CR>", { desc = "Start live preview" })
         end,
     },
 }

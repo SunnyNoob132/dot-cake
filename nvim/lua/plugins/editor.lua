@@ -260,16 +260,35 @@ return {
             build = "make",
         },
 
-        config = function()
-            local dropbar_api = require("dropbar.api")
-            vim.keymap.set("n", "<Leader>;", dropbar_api.pick, { desc = "Pick symbols in winbar" })
-            vim.keymap.set("n", "[;", dropbar_api.goto_context_start, { desc = "Go to start of current context" })
-            vim.keymap.set("n", "];", dropbar_api.select_next_context, { desc = "Select next context" })
-        end,
+        keys = {
+            {
+                "<Leader>;",
+                desc = "Pick symbols in winbar",
+
+                function()
+                    require("dropbar.api").pick()
+                end,
+            },
+            {
+                "[;",
+                desc = "Go to start of current context",
+
+                function()
+                    require("dropbar.api").goto_context_start()
+                end,
+            },
+            {
+                "];",
+                desc = "Select next context",
+
+                function()
+                    require("dropbar.api").select_next_context()
+                end,
+            },
+        },
     },
     {
         "nvzone/menu",
-        keys = { "<RightMouse>" },
 
         dependencies = {
             {
@@ -278,17 +297,23 @@ return {
             },
         },
 
-        config = function()
-            vim.keymap.set({ "n", "v" }, "<RightMouse>", function()
-                require("menu.utils").delete_old_menus()
+        keys = {
+            {
+                "<RightMouse>",
+                mode = { "n", "v" },
+                desc = "Open context menu",
 
-                vim.cmd.exec('"normal! \\<RightMouse>"')
+                function()
+                    require("menu.utils").delete_old_menus()
 
-                local buf = vim.api.nvim_win_get_buf(vim.fn.getmousepos().winid)
-                local options = vim.bo[buf].ft == "neo-tree" and "neo-tree" or "default"
+                    vim.cmd.exec('"normal! \\<RightMouse>"')
 
-                require("menu").open(options, { mouse = true })
-            end, {})
-        end,
+                    local buf = vim.api.nvim_win_get_buf(vim.fn.getmousepos().winid)
+                    local options = vim.bo[buf].ft == "neo-tree" and "neo-tree" or "default"
+
+                    require("menu").open(options, { mouse = true })
+                end,
+            },
+        },
     },
 }
