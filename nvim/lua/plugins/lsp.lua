@@ -49,7 +49,7 @@ return {
                 -- "rustywind",
 
                 -- API
-                -- "spectral",
+                "spectral",
 
                 -- Flask
                 -- "djlint",
