@@ -28,7 +28,7 @@ return {
         cmd = { "LivePreview" },
 
         dependencies = {
-            "nvim-telescope/telescope.nvim",
+            "folke/snacks.nvim",
         },
 
         keys = {

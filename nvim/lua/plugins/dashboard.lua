@@ -27,9 +27,9 @@ return {
             theme.section.buttons.val = {
                 button("e", "󰝒  New file", ":ene <BAR> startinsert <CR>"),
                 button("l", "  Last session", ":AutoSession restore<CR>"),
-                button("r", "  Recent", ":Telescope oldfiles<CR>"),
-                button("f", "󰥨  Find file", ":cd $HOME/Workspace | Telescope find_files<CR>"),
-                button("w", "  Find word", ":Telescope live_grep<CR>"),
+                button("r", "  Recent", ":lua Snacks.picker.recent()<CR>"),
+                button("f", "󰥨  Find file", ":cd $HOME/Workspace | lua Snacks.picker.files()<CR>"),
+                button("w", "  Find word", ":lua Snacks.picker.grep()<CR>"),
                 button("u", "  Update plugins", ":Lazy update<CR>"),
                 button("s", "  Settings", ":e $MYVIMRC | :cd %:p:h | :Neotree show<CR>"),
                 button("q", "  Quit", ":qa<CR>"),

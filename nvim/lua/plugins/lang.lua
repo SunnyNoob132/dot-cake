@@ -13,7 +13,7 @@ return {
 
         dependencies = {
             "neovim/nvim-lspconfig",
-            "nvim-telescope/telescope.nvim",
+            "folke/snacks.nvim",
         },
 
         keys = {
@@ -22,7 +22,7 @@ return {
 
         opts = { -- this can be an empty lua table - just showing below for clarity.
             search = {}, -- if you add your own searches, they go here.
-            options = {}, -- if you add plugin options, they go here.
+            options = { picker = "snacks" },
         },
     },
 
