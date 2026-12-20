@@ -300,7 +300,7 @@ return {
         keys = {
             {
                 "<RightMouse>",
-                mode = { "n", "v" },
+                mode = { "n", "v", "i" },
                 desc = "Open context menu",
 
                 function()
