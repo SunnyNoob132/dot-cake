@@ -55,6 +55,7 @@ return {
 
             keymap = {
                 preset = "super-tab",
+                ["<esc>"] = { "hide", "fallback" },
             },
 
             signature = { enabled = true },
