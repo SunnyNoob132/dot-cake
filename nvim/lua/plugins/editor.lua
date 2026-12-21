@@ -1,7 +1,7 @@
 return {
     {
         "nvim-lualine/lualine.nvim",
-        dependencies = { "nvim-tree/nvim-web-devicons" },
+        dependencies = { "nvim-mini/mini.icons" },
         event = { "BufReadPost", "BufWritePost", "BufNewFile" },
 
         opts = {
@@ -57,7 +57,7 @@ return {
     {
         "akinsho/bufferline.nvim",
         version = "*",
-        dependencies = { "nvim-tree/nvim-web-devicons" },
+        dependencies = { "nvim-mini/mini.icons" },
         event = { "BufReadPost", "BufWritePost", "BufNewFile" },
 
         keys = {
