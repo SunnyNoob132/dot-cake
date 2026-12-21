@@ -98,8 +98,4 @@ return {
         dependencies = { "nvim-lua/plenary.nvim" },
         opts = {},
     },
-    {
-        "RRethy/vim-illuminate",
-        event = { "BufReadPost", "BufWritePost", "BufNewFile" },
-    },
 }

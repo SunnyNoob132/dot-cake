@@ -15,4 +15,4 @@ vim.opt.smoothscroll = true
 vim.opt.spell = true
 vim.opt.termguicolors = true
 vim.opt.winborder = "rounded"
-vim.opt.fillchars:append({ eob = " " })
+vim.opt.fillchars:append("eob: ")

@@ -1,101 +1,5 @@
 return {
     {
-        "nvim-neo-tree/neo-tree.nvim",
-        branch = "v3.x",
-        lazy = false,
-
-        dependencies = {
-            "nvim-lua/plenary.nvim",
-            "MunifTanjim/nui.nvim",
-            "nvim-tree/nvim-web-devicons",
-        },
-
-        opts = {
-            close_if_last_window = true,
-
-            filesystem = {
-                bind_to_cwd = true,
-                use_libuv_file_watcher = true,
-
-                filtered_items = { hide_dotfiles = false },
-
-                follow_current_file = {
-                    enabled = true,
-                    leave_dirs_open = true,
-                },
-
-                commands = {
-                    trash = function(state)
-                        local inputs = require("neo-tree.ui.inputs")
-                        local utils = require("neo-tree.utils")
-                        local node = state.tree:get_node()
-
-                        if not node then
-                            return
-                        end
-
-                        local path = node.path
-                        local _, name = utils.split_path(path)
-
-                        inputs.confirm(("Are you sure you want to trash '%s'?"):format(name), function(confirmed)
-                            if not confirmed then
-                                return
-                            end
-
-                            pcall(function()
-                                vim.fn.system({ "trash", vim.fn.fnameescape(path) })
-
-                                if vim.v.shell_error ~= 0 then
-                                    vim.notify("trash command failed...", vim.log.levels.ERROR, { title = "Neo-tree" })
-                                end
-                            end)
-
-                            require("neo-tree.sources.manager").refresh(state.name)
-                        end)
-                    end,
-
-                    trash_visual = function(state, selected_nodes)
-                        local inputs = require("neo-tree.ui.inputs")
-
-                        inputs.confirm(
-                            "Are you sure you want to trash " .. #selected_nodes .. " files?",
-                            function(confirmed)
-                                if not confirmed then
-                                    return
-                                end
-
-                                for _, node in ipairs(selected_nodes) do
-                                    pcall(function()
-                                        vim.fn.system({ "trash", node:get_id() })
-
-                                        if vim.v.shell_error ~= 0 then
-                                            vim.notify(
-                                                "trash command failed...",
-                                                vim.log.levels.ERROR,
-                                                { title = "Neo-tree" }
-                                            )
-                                        end
-                                    end)
-                                end
-
-                                require("neo-tree.sources.manager").refresh(state.name)
-                            end
-                        )
-                    end,
-                },
-
-                -- 2) Remap "d" to trash (and "D" for visual multi-trash)
-                window = {
-                    mappings = {
-                        ["d"] = "trash",
-                        ["D"] = "trash_visual",
-                        ["x"] = "delete",
-                    },
-                },
-            },
-        },
-    },
-    {
         "nvim-lualine/lualine.nvim",
         dependencies = { "nvim-tree/nvim-web-devicons" },
         event = { "BufReadPost", "BufWritePost", "BufNewFile" },
@@ -147,7 +51,7 @@ return {
             },
 
             tabline = {},
-            extensions = { "neo-tree" },
+            extensions = {},
         },
     },
     {
@@ -205,7 +109,7 @@ return {
 
                     offsets = {
                         {
-                            filetype = "neo-tree",
+                            filetype = "snacks_layout_box",
                             text = "File Explorer",
                             text_align = "center",
                             separator = true,
@@ -316,7 +220,7 @@ return {
                     vim.cmd.exec('"normal! \\<RightMouse>"')
 
                     local buf = vim.api.nvim_win_get_buf(vim.fn.getmousepos().winid)
-                    local options = vim.bo[buf].ft == "neo-tree" and "neo-tree" or "default"
+                    local options = "default"
 
                     require("menu").open(options, { mouse = true })
                 end,

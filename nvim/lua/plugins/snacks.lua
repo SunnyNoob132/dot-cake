@@ -5,12 +5,73 @@ return {
 
     ---@type snacks.Config
     opts = {
-        picker = { enabled = true },
+        picker = {
+            enabled = true,
+            sources = {
+                explorer = {
+                    hidden = true,
+
+                    layout = {
+                        preset = "sidebar",
+                        cycle = false,
+                        hidden = { "input" },
+                    },
+
+                    actions = {
+                        hide_input = function(picker)
+                            picker:action("toggle_input")
+                            picker:action("focus_list")
+                        end,
+                    },
+
+                    win = {
+                        list = {
+                            keys = {
+                                ["<Esc>"] = "",
+                                ["q"] = "",
+                            },
+                        },
+
+                        input = {
+                            keys = {
+                                ["<Esc>"] = { "hide_input", mode = { "n", "i" } },
+                                ["q"] = { "hide_input", mode = { "n" } },
+                            },
+                        },
+                    },
+                },
+            },
+        },
+
         bufdelete = { enabled = true },
         notifier = { enabled = true },
+        words = { enabled = true },
+        image = { enabled = true },
+
+        terminal = {
+            enabled = true,
+
+            win = {
+                style = "terminal",
+                position = "bottom",
+                height = 20,
+
+                wo = {
+                    winfixbuf = true,
+                    spell = false,
+                    winbar = " ",
+                },
+            },
+        },
+
+        explorer = {
+            enabled = true,
+            replace_netrw = true,
+            trash = true,
+        },
 
         dashboard = {
-            enabled = true,
+            enabled = vim.fn.argc() == 0,
             width = 49,
 
             preset = {
@@ -37,7 +98,12 @@ return {
                     },
                     { icon = " ", key = "w", desc = "Find word", action = ":lua Snacks.picker.grep()" },
                     { icon = " ", key = "u", desc = "Update plugins", action = ":Lazy update" },
-                    { icon = " ", key = "s", desc = "Settings", action = ":e $MYVIMRC | :cd %:p:h | :Neotree show" },
+                    {
+                        icon = " ",
+                        key = "s",
+                        desc = "Settings",
+                        action = ":e $MYVIMRC | :cd %:p:h | :lua Snacks.explorer.open()",
+                    },
                     { icon = " ", key = "q", desc = "Quit", action = ":qa" },
                 },
             },
@@ -77,6 +143,7 @@ return {
     },
 
     keys = {
+        -- Picker
         {
             "<leader>ff",
             function()
@@ -97,6 +164,16 @@ return {
                 Snacks.picker.buffers()
             end,
             desc = "Find Buffers",
+        },
+
+        -- Terminal
+        {
+            [[<D-\>]],
+            mode = { "n", "t" },
+            function()
+                Snacks.terminal()
+            end,
+            desc = "Toggle Terminal",
         },
     },
 }

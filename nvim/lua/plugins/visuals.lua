@@ -15,15 +15,6 @@ return {
         cmd = { "Shades", "Huefy" },
     },
     {
-        "3rd/image.nvim",
-        build = false,
-
-        opts = {
-            backend = "kitty",
-            processor = "magick_cli",
-        },
-    },
-    {
         "brianhuster/live-preview.nvim",
         cmd = { "LivePreview" },
 
