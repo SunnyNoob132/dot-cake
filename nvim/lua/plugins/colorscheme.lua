@@ -8,6 +8,7 @@ return {
         opts = {
             auto_integrations = true,
             no_italic = true,
+            term_colors = true,
 
             custom_highlights = function(colors)
                 return {
