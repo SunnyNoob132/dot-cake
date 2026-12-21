@@ -200,13 +200,7 @@ return {
     },
     {
         "nvzone/menu",
-
-        dependencies = {
-            {
-                "nvzone/volt",
-                lazy = true,
-            },
-        },
+        dependencies = { "nvzone/volt" },
 
         keys = {
             {
