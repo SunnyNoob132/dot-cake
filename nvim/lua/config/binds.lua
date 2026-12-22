@@ -10,6 +10,7 @@ vim.keymap.set("n", "<D-Right>", "<C-w>l", { desc = "Focus right window" })
 vim.keymap.set("n", "<leader>ll", "<cmd>Lazy<cr>", { desc = "Lazy UI" })
 vim.keymap.set("n", "<leader>ls", "<cmd>Lazy sync<cr>", { desc = "Lazy sync" })
 vim.keymap.set("n", "<leader>lu", "<cmd>Lazy update<cr>", { desc = "Lazy update" })
+vim.keymap.set("n", "<leader>m", "<cmd>Mason<cr>", { desc = "Mason UI" })
 
 -- Keep indentation when pressing return in insert
 local function smart_move(key)
