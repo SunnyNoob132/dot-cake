@@ -23,10 +23,6 @@ return {
         },
     },
     {
-        "nvzone/minty",
-        cmd = { "Shades", "Huefy" },
-    },
-    {
         "brianhuster/live-preview.nvim",
         cmd = { "LivePreview" },
 

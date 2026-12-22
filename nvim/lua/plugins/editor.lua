@@ -166,11 +166,6 @@ return {
         "Bekaboo/dropbar.nvim",
         event = { "BufReadPost", "BufWritePost", "BufNewFile" },
 
-        dependencies = {
-            "nvim-telescope/telescope-fzf-native.nvim",
-            build = "make",
-        },
-
         keys = {
             {
                 "<Leader>;",
