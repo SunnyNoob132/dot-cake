@@ -55,7 +55,7 @@ return {
                         local buf = vim.api.nvim_win_get_buf(win)
 
                         if vim.bo[buf].filetype == "snacks_layout_box" then
-                            return vim.api.nvim_win_get_width(win)
+                            return vim.api.nvim_win_get_width(win) + 1 -- Add 1 to account for separator column
                         end
                     end
                 end
