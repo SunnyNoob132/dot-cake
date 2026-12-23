@@ -25,8 +25,24 @@ return {
         opts = {
             kind = "floating",
 
+            commit_editor = {
+                kind = "floating",
+                show_staged_diff = false,
+            },
+
+            commit_view = { kind = "floating" },
+            commit_select_view = { kind = "floating" },
+            stash_list_view = { kind = "floating" },
+            rebase_editor = { kind = "floating" },
+            merge_editor = { kind = "floating" },
+            log_view = { kind = "floating" },
+            refs_view = { kind = "floating" },
+            preview_buffer = { kind = "floating" },
+
             floating = {
-                border = { "", " ", "", "", "", " ", "", "" },
+                border = "solid",
+                width = 0.9,
+                height = 0.85,
             },
         },
     },
