@@ -16,6 +16,7 @@ return {
                         preset = "sidebar",
                         cycle = false,
                         hidden = { "input" },
+
                         layout = {
                             width = 39,
                         },

@@ -25,7 +25,7 @@ return {
             local is_picking_focus = require("cokeline.mappings").is_picking_focus
             local is_picking_close = require("cokeline.mappings").is_picking_close
 
-            local active_bg = mocha.text
+            local active_bg = mocha.teal
             local active_fg = mocha.crust
             local inactive_bg = mocha.mantle
             local inactive_fg = mocha.overlay2
