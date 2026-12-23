@@ -12,6 +12,7 @@ return {
 
             custom_highlights = function(colors)
                 return {
+                    WinSeparator = { fg = colors.mantle, bg = colors.mantle },
                     SnacksDashboardHeader = { fg = colors.green },
                     SnacksDashboardIcon = { fg = colors.text },
                     SnacksDashboardDesc = { fg = colors.text },

@@ -150,6 +150,36 @@ return {
 
                 sidebar = false,
 
+                tabs = {
+                    placement = "left",
+                    components = {
+                        -- File explorer header
+                        {
+                            text = function(tabpage)
+                                if not tabpage.is_first then
+                                    return ""
+                                end
+
+                                local w = get_explorer_width()
+
+                                if w == 0 then
+                                    return ""
+                                end
+
+                                local label = "File Explorer"
+                                local left_pad = math.max(0, math.floor((w - #label) / 2))
+                                local right_pad = math.max(0, w - #label - left_pad)
+                                return string.rep(" ", left_pad) .. label .. string.rep(" ", right_pad)
+                            end,
+
+                            fg = mocha.text,
+                            bg = mocha.mantle,
+                            bold = true,
+                            on_click = function() end,
+                        },
+                    },
+                },
+
                 default_hl = {
                     fg = function(buffer)
                         return is_active(buffer) and active_fg or inactive_fg
@@ -161,31 +191,6 @@ return {
                 },
 
                 components = {
-                    -- File explorer header
-                    {
-                        text = function(buffer)
-                            if not buffer.is_first then
-                                return ""
-                            end
-
-                            local w = get_explorer_width()
-
-                            if w == 0 then
-                                return ""
-                            end
-
-                            local label = "File Explorer"
-                            local left_pad = math.max(0, math.floor((w - #label) / 2))
-                            local right_pad = math.max(0, w - #label - left_pad)
-                            return string.rep(" ", left_pad) .. label .. string.rep(" ", right_pad)
-                        end,
-
-                        fg = mocha.text,
-                        bg = mocha.mantle,
-                        bold = true,
-                        on_click = function() end,
-                    },
-
                     -- Left pillcap for active tab
                     {
                         text = function(buffer)
