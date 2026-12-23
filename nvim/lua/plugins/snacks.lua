@@ -27,6 +27,10 @@ return {
 
                     win = {
                         list = {
+                            wo = {
+                                statuscolumn = " ",
+                            },
+
                             keys = {
                                 ["<Esc>"] = "",
                                 ["q"] = "",
