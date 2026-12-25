@@ -13,9 +13,31 @@ return {
         cmd = "Neogit",
 
         dependencies = {
-            "nvim-lua/plenary.nvim",
-            "sindrets/diffview.nvim",
             "folke/snacks.nvim",
+
+            {
+                "esmuellert/codediff.nvim",
+                cmd = "CodeDiff",
+
+                opts = {
+                    keymaps = {
+                        conflict = {
+                            accept_incoming = "ct",
+                            accept_current = "co",
+                            accept_both = "cb",
+                            discard = "cx",
+                            accept_all_incoming = "cT",
+                            accept_all_current = "cO",
+                            accept_all_both = "cB",
+                            discard_all = "cX",
+                            next_conflict = "]x",
+                            prev_conflict = "[x",
+                            diffget_incoming = "2do",
+                            diffget_current = "3do",
+                        },
+                    },
+                },
+            },
         },
 
         keys = {

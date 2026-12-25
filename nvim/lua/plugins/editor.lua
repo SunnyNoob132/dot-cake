@@ -1,8 +1,12 @@
 return {
     {
         "nvim-lualine/lualine.nvim",
-        dependencies = { "nvim-mini/mini.icons" },
         event = { "BufReadPost", "BufWritePost", "BufNewFile" },
+
+        dependencies = {
+            "nvim-mini/mini.icons",
+            "AndreM222/copilot-lualine",
+        },
 
         opts = {
             options = {
