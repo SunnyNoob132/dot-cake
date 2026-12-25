@@ -76,78 +76,6 @@ return {
                 return 0
             end
 
-            local diag_ns = vim.api.nvim_create_namespace("cokeline_diag_hover")
-            local diag_win
-
-            local function close_diag_popup()
-                if diag_win and vim.api.nvim_win_is_valid(diag_win) then
-                    vim.api.nvim_win_close(diag_win, true)
-                end
-
-                diag_win = nil
-            end
-
-            local function open_diag_popup(buffer, mouse_col)
-                close_diag_popup()
-                local d = buffer.diagnostics
-
-                local items = {
-                    { count = d.errors, icon = " ", hl = "DiagnosticError" },
-                    { count = d.warnings, icon = " ", hl = "DiagnosticWarn" },
-                    { count = d.infos, icon = " ", hl = "DiagnosticInfo" },
-                    { count = d.hints, icon = "󰌵 ", hl = "DiagnosticHint" },
-                }
-
-                local parts = {}
-                local hls = {}
-                local col = 0
-
-                for _, item in ipairs(items) do
-                    if item.count > 0 then
-                        if #parts > 0 then
-                            table.insert(parts, "  ")
-                            col = col + 2
-                        end
-
-                        local seg = item.icon .. item.count
-                        table.insert(parts, seg)
-                        table.insert(hls, { hl = item.hl, start_col = col, end_col = col + #seg })
-                        col = col + #seg
-                    end
-                end
-
-                if #parts == 0 then
-                    return
-                end
-
-                local line = " " .. table.concat(parts) .. " "
-                local buf = vim.api.nvim_create_buf(false, true)
-                vim.api.nvim_buf_set_lines(buf, 0, -1, false, { line })
-
-                for _, h in ipairs(hls) do
-                    vim.api.nvim_buf_set_extmark(buf, diag_ns, 0, h.start_col + 1, {
-                        end_col = h.end_col + 1,
-                        hl_group = h.hl,
-                    })
-                end
-
-                local width = vim.fn.strdisplaywidth(line)
-
-                diag_win = vim.api.nvim_open_win(buf, false, {
-                    relative = "editor",
-                    row = 1,
-                    col = math.max(0, math.min(mouse_col - 1, vim.o.columns - width - 2)),
-                    width = width,
-                    height = 1,
-                    style = "minimal",
-                    border = "rounded",
-                    focusable = false,
-                    zindex = 100,
-                })
-
-                vim.bo[buf].bufhidden = "wipe"
-            end
-
             return {
                 show_if_buffers_are_at_least = 0,
 
@@ -285,14 +213,6 @@ return {
                             else
                                 return inactive_fg
                             end
-                        end,
-
-                        on_mouse_enter = function(buffer, mouse_col)
-                            open_diag_popup(buffer, mouse_col)
-                        end,
-
-                        on_mouse_leave = function()
-                            close_diag_popup()
                         end,
                     },
 
