@@ -25,7 +25,20 @@ return {
             local is_picking_focus = require("cokeline.mappings").is_picking_focus
             local is_picking_close = require("cokeline.mappings").is_picking_close
 
-            local active_bg = mocha.teal
+            local function get_active_bg(buffer)
+                if buffer.diagnostics.errors > 0 then
+                    return mocha.red
+                elseif buffer.diagnostics.warnings > 0 then
+                    return mocha.yellow
+                elseif buffer.diagnostics.infos > 0 then
+                    return mocha.sky
+                elseif buffer.diagnostics.hints > 0 then
+                    return mocha.teal
+                else
+                    return mocha.blue
+                end
+            end
+
             local active_fg = mocha.crust
             local inactive_bg = mocha.mantle
             local inactive_fg = mocha.overlay2
@@ -186,7 +199,7 @@ return {
                     end,
 
                     bg = function(buffer)
-                        return is_active(buffer) and active_bg or inactive_bg
+                        return is_active(buffer) and get_active_bg(buffer) or inactive_bg
                     end,
                 },
 
@@ -197,7 +210,10 @@ return {
                             return is_active(buffer) and "" or " "
                         end,
 
-                        fg = active_bg,
+                        fg = function(buffer)
+                            return get_active_bg(buffer)
+                        end,
+
                         bg = inactive_bg,
                     },
 
@@ -307,7 +323,10 @@ return {
                             return is_active(buffer) and "" or " "
                         end,
 
-                        fg = active_bg,
+                        fg = function(buffer)
+                            return get_active_bg(buffer)
+                        end,
+
                         bg = inactive_bg,
                     },
                 },
