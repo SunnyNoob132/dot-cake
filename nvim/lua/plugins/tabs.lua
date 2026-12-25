@@ -2,7 +2,7 @@ return {
     {
         "willothy/nvim-cokeline",
         dependencies = { "nvim-mini/mini.icons" },
-        event = { "BufReadPost", "BufWritePost", "BufNewFile" },
+        event = { "BufReadPost", "BufWritePost", "BufNewFile", "Filetype snacks_layout_box" },
 
         keys = {
             { "<D-l>", "<Plug>(cokeline-focus-next)", desc = "Next Buffer" },
