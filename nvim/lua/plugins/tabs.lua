@@ -24,6 +24,12 @@ return {
             local mocha = require("catppuccin.palettes").get_palette("mocha")
             local is_picking_focus = require("cokeline.mappings").is_picking_focus
             local is_picking_close = require("cokeline.mappings").is_picking_close
+            local hover = require("cokeline.hover")
+
+            local function is_tab_hovered(buffer)
+                local hovered = hover.hovered()
+                return hovered ~= nil and hovered.bufnr == buffer.number
+            end
 
             local function get_active_bg(buffer)
                 if buffer.diagnostics.errors > 0 then
@@ -219,7 +225,13 @@ return {
                     -- Modified/close button
                     {
                         text = function(buffer)
-                            return buffer.is_modified and "●" or "󰅖"
+                            if buffer.is_modified then
+                                return "●"
+                            elseif is_active(buffer) or is_tab_hovered(buffer) then
+                                return "󰅖"
+                            else
+                                return " "
+                            end
                         end,
 
                         fg = function(buffer)
